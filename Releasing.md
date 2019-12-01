@@ -8,6 +8,11 @@ Before doing a release, you should run this to verify your setup and that the bu
 
 ## Release
 
+Set a few environment variables for the release:
+
+    export RELEASE_VERSION="1.0.0-RC1"
+    export DEVELOP_VERSION="1.0.0-SNAPSHOT"
+
 Create local release branch: 
 
     git checkout master
@@ -17,8 +22,8 @@ Create local release branch: 
 
 Update the version:
 
-    mvn versions:set versions:commit -DprocessAllModules=true -DnewVersion=1.0-pr
-    git commit -am "Updating version for 1.0-pr release"
+    mvn versions:set versions:commit -DprocessAllModules=true -DnewVersion=${RELEASE_VERSION}
+    git commit -am "Updating version for ${RELEASE_VERSION} release"
 
 Initialize the gpg agent so you won't get asked for the password during the build:
 
@@ -32,11 +37,11 @@ Log into Sonatype OSS, then "close" and "release" the staging repository.
 
 If everything worked fine, tag the revision:
 
-    git tag 1.0-pr
+    git tag ${RELEASE_VERSION}
 
 Update the version:
 
-    mvn versions:set versions:commit -DprocessAllModules=true -DnewVersion=1.0-SNAPSHOT
+    mvn versions:set versions:commit -DprocessAllModules=true -DnewVersion=${DEVELOP_VERSION}
     git commit -am "Preparing for next development iteration"
 
 Merge everything to master:
